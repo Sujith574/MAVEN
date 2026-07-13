@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maven Project Build Automation - Interactive Guide & Simulation</title>
+    <meta name="description" content="An interactive educational guide and simulation tool demonstrating the Apache Maven build lifecycle, directory structures, and commands.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sticky Navigation Bar -->
+    <header class="app-header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.886a1 1 0 0 1-.951.691H2.946a1 1 0 0 0-.588 1.81l4.98 3.593a1 1 0 0 1 .364 1.118L5.79 22.01a1 1 0 0 0 1.54 1.118l4.98-3.593a1 1 0 0 1 1.178 0l4.98 3.593a1 1 0 0 0 1.54-1.118l-1.912-6.118a1 1 0 0 1 .364-1.118l4.98-3.593a1 1 0 0 0-.588-1.81h-6.191a1 1 0 0 1-.951-.69L12 3Z"/></svg>
+                <span>MavenSim</span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#lifecycle" class="nav-link">Lifecycle</a>
+                <a href="#simulation" class="nav-link">Simulation</a>
+                <a href="#commands" class="nav-link">Commands</a>
+                <a href="#structure" class="nav-link">Structure</a>
+                <a href="#quiz" class="nav-link">Quiz</a>
+            </nav>
+            <button class="mobile-nav-toggle" aria-label="Toggle menu" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. Home / Hero Section -->
+        <section id="home" class="hero-section">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <span class="badge">Interactive Learning Experience</span>
+                    <h1>Maven Project<br><span class="text-gradient">Build Automation</span></h1>
+                    <p class="hero-lead">Explore how Apache Maven automates Java compilation, testing, packaging, and deployment through an interactive simulation. No Java setup required.</p>
+                    <div class="hero-actions">
+                        <a href="#simulation" class="btn btn-primary btn-lg">Start Build Simulation</a>
+                        <a href="#about" class="btn btn-outline btn-lg">Learn Maven First</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="code-window">
+                        <div class="window-header">
+                            <span class="circle red"></span>
+                            <span class="circle yellow"></span>
+                            <span class="circle green"></span>
+                            <span class="window-title">pom.xml</span>
+                        </div>
+                        <div class="window-body">
+                            <pre><code><span class="xml-tag">&lt;project&gt;</span>
+  <span class="xml-tag">&lt;groupId&gt;</span>com.example<span class="xml-tag">&lt;/groupId&gt;</span>
+  <span class="xml-tag">&lt;artifactId&gt;</span>maven-sim-app<span class="xml-tag">&lt;/artifactId&gt;</span>
+  <span class="xml-tag">&lt;version&gt;</span>1.0.0<span class="xml-tag">&lt;/version&gt;</span>
+  
+  <span class="xml-tag">&lt;dependencies&gt;</span>
+    <span class="xml-tag">&lt;dependency&gt;</span>
+      <span class="xml-tag">&lt;groupId&gt;</span>org.junit.jupiter<span class="xml-tag">&lt;/groupId&gt;</span>
+      <span class="xml-tag">&lt;artifactId&gt;</span>junit-jupiter-api<span class="xml-tag">&lt;/artifactId&gt;</span>
+      <span class="xml-tag">&lt;scope&gt;</span>test<span class="xml-tag">&lt;/scope&gt;</span>
+    <span class="xml-tag">&lt;/dependency&gt;</span>
+  <span class="xml-tag">&lt;/dependencies&gt;</span>
+<span class="xml-tag">&lt;/project&gt;</span></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-wave">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                    <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V0C26.9,8.75,57.05,18.3,87.43,26.88c83.15,23.34,171.18,37.93,258.48,37.93C337.89,64.81,329.62,60.78,321.39,56.44Z" fill="#f8fafc"></path>
+                </svg>
+            </div>
+        </section>
+
+        <!-- 2. About Maven -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>About Apache Maven</h2>
+                    <p class="section-subtitle">The standard for Java project management and build comprehension.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        </div>
+                        <h3>What is Maven?</h3>
+                        <p>Maven is a powerful project management and comprehension tool. Based on the concept of a Project Object Model (POM), Maven can manage a project's build, reporting, and documentation from a central piece of information.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-card-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                        </div>
+                        <h3>Why use Maven?</h3>
+                        <p>Maven simplifies the Java build process by standardizing directory layouts, automating dependency downloads, running automated test suites, and packaging compiled classes into deployable JARs or WARs with a single command.</p>
+                    </div>
+                </div>
+
+                <div class="about-detailed">
+                    <div class="info-tabs">
+                        <button class="tab-btn active" data-tab="features">Key Features</button>
+                        <button class="tab-btn" data-tab="advantages">Advantages</button>
+                        <button class="tab-btn" data-tab="lifecycle-desc">Build Lifecycle</button>
+                    </div>
+                    <div class="tab-content-container">
+                        <div class="tab-pane active" id="features">
+                            <ul class="features-list">
+                                <li>
+                                    <strong>Centralized Dependency Management:</strong> Automatic downloading and caching of required libraries, avoiding manual JAR mismatches.
+                                </li>
+                                <li>
+                                    <strong>Consistent Directory Structure:</strong> Clear layout conventions allow developers to understand any Maven project instantly.
+                                </li>
+                                <li>
+                                    <strong>Extensible Plugin Architecture:</strong> Thousands of community plugins enable customization for code analysis, deployment, Docker packaging, and more.
+                                </li>
+                                <li>
+                                    <strong>Model-Based Builds:</strong> Declarative configuration in <code>pom.xml</code> instead of writing complex imperative build scripts.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="advantages">
+                            <ul class="features-list">
+                                <li>
+                                    <strong>No manual classpath hell:</strong> Maven automatically resolves transitive dependencies (dependencies of dependencies).
+                                </li>
+                                <li>
+                                    <strong>Fast onboarding:</strong> New developers can clone a project and run <code>mvn compile</code> immediately.
+                                </li>
+                                <li>
+                                    <strong>CI/CD ready:</strong> Standard commands allow seamless integration with Jenkins, GitHub Actions, GitLab CI, and other tools.
+                                </li>
+                                <li>
+                                    <strong>Enormous Repository Ecosystem:</strong> Instantly fetch libraries from the Maven Central Repository containing millions of Java artifacts.
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="tab-pane" id="lifecycle-desc">
+                            <p>Maven is based around the concept of a build lifecycle. To build a project, you execute steps (called phases) in a specified sequence. Executing a phase will automatically run all preceding phases in that lifecycle sequence. There are three built-in lifecycles: <strong>default</strong> (for build and deployment), <strong>clean</strong> (for project cleaning), and <strong>site</strong> (for generating project site documentation).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Build Lifecycle -->
+        <section id="lifecycle" class="lifecycle-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>The Default Build Lifecycle</h2>
+                    <p class="section-subtitle">Each phase in the sequence builds upon the output of the previous phase.</p>
+                </div>
+
+                <div class="lifecycle-grid">
+                    <!-- Clean -->
+                    <div class="phase-card" id="card-clean">
+                        <div class="phase-badge">Clean Lifecycle</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/></svg>
+                        </div>
+                        <h3>Clean</h3>
+                        <p class="phase-desc">Deletes the <code>target</code> directory containing all compiled build outputs from previous runs.</p>
+                        <div class="phase-cmd">
+                            <code>mvn clean</code>
+                        </div>
+                    </div>
+
+                    <!-- Validate -->
+                    <div class="phase-card" id="card-validate">
+                        <div class="phase-badge">Phase 1</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h3>Validate</h3>
+                        <p class="phase-desc">Validates that the project is correct and all necessary information is available to start compiling.</p>
+                        <div class="phase-cmd">
+                            <code>mvn validate</code>
+                        </div>
+                    </div>
+
+                    <!-- Compile -->
+                    <div class="phase-card" id="card-compile">
+                        <div class="phase-badge">Phase 2</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3>Compile</h3>
+                        <p class="phase-desc">Compiles the source code of the project from Java files (<code>.java</code>) into bytecode (<code>.class</code>).</p>
+                        <div class="phase-cmd">
+                            <code>mvn compile</code>
+                        </div>
+                    </div>
+
+                    <!-- Test -->
+                    <div class="phase-card" id="card-test">
+                        <div class="phase-badge">Phase 3</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </div>
+                        <h3>Test</h3>
+                        <p class="phase-desc">Runs unit tests (like JUnit) on compiled code. These tests should not require the code to be packaged.</p>
+                        <div class="phase-cmd">
+                            <code>mvn test</code>
+                        </div>
+                    </div>
+
+                    <!-- Package -->
+                    <div class="phase-card" id="card-package">
+                        <div class="phase-badge">Phase 4</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                        </div>
+                        <h3>Package</h3>
+                        <p class="phase-desc">Packages the compiled bytecode into its distributable format, such as a JAR or WAR archive.</p>
+                        <div class="phase-cmd">
+                            <code>mvn package</code>
+                        </div>
+                    </div>
+
+                    <!-- Verify -->
+                    <div class="phase-card" id="card-verify">
+                        <div class="phase-badge">Phase 5</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                        </div>
+                        <h3>Verify</h3>
+                        <p class="phase-desc">Runs integration tests and verifies the packaged artifact matches quality criteria and specifications.</p>
+                        <div class="phase-cmd">
+                            <code>mvn verify</code>
+                        </div>
+                    </div>
+
+                    <!-- Install -->
+                    <div class="phase-card" id="card-install">
+                        <div class="phase-badge">Phase 6</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                        </div>
+                        <h3>Install</h3>
+                        <p class="phase-desc">Installs the package into your local Maven repository (usually <code>~/.m2/repository</code>) for use by other local projects.</p>
+                        <div class="phase-cmd">
+                            <code>mvn install</code>
+                        </div>
+                    </div>
+
+                    <!-- Deploy -->
+                    <div class="phase-card" id="card-deploy">
+                        <div class="phase-badge">Phase 7</div>
+                        <div class="phase-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.2 15c.7-1.2 1-2.5.7-3.9-.6-3.8-3.7-6.8-7.6-7-4.7-.2-8.5 3.5-8.5 8 0 2.2 1 4.2 2.5 5.5M12 13V21M9 17l3 4 3-4"/></svg>
+                        </div>
+                        <h3>Deploy</h3>
+                        <p class="phase-desc">Copies the final package to the remote Maven repository (e.g. Nexus, Artifactory) to share with team members or the public.</p>
+                        <div class="phase-cmd">
+                            <code>mvn deploy</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Build Simulation -->
+        <section id="simulation" class="simulation-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Interactive Build Simulation</h2>
+                    <p class="section-subtitle">Witness the Maven lifecycle execution in real-time with visual indicators and logs.</p>
+                </div>
+
+                <div class="simulator-layout">
+                    <div class="simulator-controls">
+                        <div class="sim-actions-panel">
+                            <button id="btnRunBuild" class="btn btn-primary btn-lg btn-icon">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                <span>Run Maven Build</span>
+                            </button>
+                            <button id="btnRestartBuild" class="btn btn-outline btn-lg btn-icon" disabled>
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
+                                <span>Restart Simulation</span>
+                            </button>
+                        </div>
+
+                        <!-- Interactive Phase Map -->
+                        <div class="simulation-flow-map">
+                            <div class="flow-step" data-phase="clean">
+                                <div class="flow-step-circle">1</div>
+                                <span class="flow-step-label">Clean</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="validate">
+                                <div class="flow-step-circle">2</div>
+                                <span class="flow-step-label">Validate</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="compile">
+                                <div class="flow-step-circle">3</div>
+                                <span class="flow-step-label">Compile</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="test">
+                                <div class="flow-step-circle">4</div>
+                                <span class="flow-step-label">Test</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="package">
+                                <div class="flow-step-circle">5</div>
+                                <span class="flow-step-label">Package</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="verify">
+                                <div class="flow-step-circle">6</div>
+                                <span class="flow-step-label">Verify</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="install">
+                                <div class="flow-step-circle">7</div>
+                                <span class="flow-step-label">Install</span>
+                            </div>
+                            <div class="flow-connector"></div>
+                            <div class="flow-step" data-phase="deploy">
+                                <div class="flow-step-circle">8</div>
+                                <span class="flow-step-label">Deploy</span>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar Container -->
+                        <div class="progress-container">
+                            <div class="progress-header">
+                                <span>Build Progress</span>
+                                <span id="progress-percent">0%</span>
+                            </div>
+                            <div class="progress-bar-track">
+                                <div id="progressBar" class="progress-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Simulator Output Terminal -->
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <div class="terminal-dots">
+                                <span class="dot red"></span>
+                                <span class="dot yellow"></span>
+                                <span class="dot green"></span>
+                            </div>
+                            <span class="terminal-title">bash - mvn clean deploy</span>
+                            <span class="terminal-status" id="terminal-badge">Idle</span>
+                        </div>
+                        <div class="terminal-body" id="terminalOutput">
+                            <div class="terminal-line system-msg"># Click "Run Maven Build" above to start the simulation.</div>
+                            <div class="terminal-line cursor-line"><span class="prompt">guest@maven-sim:~$</span> <span class="input-cmd">mvn clean deploy</span><span class="cursor">|</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Maven Commands -->
+        <section id="commands" class="commands-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Common Maven Commands</h2>
+                    <p class="section-subtitle">Essential CLI commands for building, running, and managing Java projects.</p>
+                </div>
+
+                <div class="commands-grid">
+                    <!-- mvn clean -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Clean Outputs</h4>
+                            <p>Remove target directory containing all previous builds</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn clean</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- mvn compile -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Compile Source</h4>
+                            <p>Compile source Java files into class bytecode files</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn compile</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- mvn test -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Run Unit Tests</h4>
+                            <p>Execute tests using frameworks like JUnit or TestNG</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn test</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- mvn package -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Package Code</h4>
+                            <p>Bundle compiled code into a JAR or WAR artifact</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn package</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- mvn install -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Install Locally</h4>
+                            <p>Install packaged artifact to local repository for local projects</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn install</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- mvn deploy -->
+                    <div class="command-box">
+                        <div class="command-info">
+                            <h4>Deploy Remote</h4>
+                            <p>Upload the packaged artifact to a remote organization server</p>
+                        </div>
+                        <div class="command-code-wrapper">
+                            <code class="command-string">mvn deploy</code>
+                            <button class="btn-copy" aria-label="Copy Command">
+                                <svg class="copy-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                                <span>Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6 & 7. Dependency & Structure -->
+        <section id="structure" class="structure-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Dependency & Project Structure</h2>
+                    <p class="section-subtitle">How Maven projects represent libraries in the POM and organize file layouts.</p>
+                </div>
+
+                <div class="split-layout">
+                    <!-- Dependency View (pom.xml) -->
+                    <div class="xml-viewer">
+                        <h3>Dependency Config (pom.xml)</h3>
+                        <p class="description-text">Dependencies in Maven are declared in the <code>pom.xml</code> file. Here's a sample of a JUnit 5 dependency.</p>
+                        <div class="code-editor-box">
+                            <div class="editor-header">
+                                <span class="editor-title">pom.xml (Dependency snippet)</span>
+                            </div>
+                            <pre><code><span class="xml-tag">&lt;dependency&gt;</span>
+    <span class="xml-tag">&lt;groupId&gt;</span>org.junit.jupiter<span class="xml-tag">&lt;/groupId&gt;</span>
+    <span class="xml-tag">&lt;artifactId&gt;</span>junit-jupiter-engine<span class="xml-tag">&lt;/artifactId&gt;</span>
+    <span class="xml-tag">&lt;version&gt;</span>5.10.1<span class="xml-tag">&lt;/version&gt;</span>
+    <span class="xml-tag">&lt;scope&gt;</span>test<span class="xml-tag">&lt;/scope&gt;</span>
+<span class="xml-tag">&lt;/dependency&gt;</span></code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Tree Directory View -->
+                    <div class="tree-viewer">
+                        <h3>Standard Directory Layout</h3>
+                        <p class="description-text">Maven enforces convention over configuration, requiring files to be in specific paths.</p>
+                        
+                        <div class="tree-box">
+                            <ul class="tree-root">
+                                <li>
+                                    <span class="tree-node tree-folder active">Project-Root</span>
+                                    <ul>
+                                        <li>
+                                            <span class="tree-node tree-folder">src</span>
+                                            <ul>
+                                                <li>
+                                                    <span class="tree-node tree-folder">main</span>
+                                                    <ul>
+                                                        <li>
+                                                            <span class="tree-node tree-folder">java</span>
+                                                            <span class="tree-node-desc">(Production Java sources)</span>
+                                                        </li>
+                                                        <li>
+                                                            <span class="tree-node tree-folder">resources</span>
+                                                            <span class="tree-node-desc">(Configuration/property files)</span>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li>
+                                                    <span class="tree-node tree-folder">test</span>
+                                                    <ul>
+                                                        <li>
+                                                            <span class="tree-node tree-folder">java</span>
+                                                            <span class="tree-node-desc">(Unit testing code files)</span>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                        <li>
+                                            <span class="tree-node tree-file">pom.xml</span>
+                                            <span class="tree-node-desc">(Project Object Model file)</span>
+                                        </li>
+                                        <li>
+                                            <span class="tree-node tree-folder target-dir" id="tree-target-node">target</span>
+                                            <span class="tree-node-desc">(Generated build outputs, JARs)</span>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Quiz Section -->
+        <section id="quiz" class="quiz-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Test Your Knowledge</h2>
+                    <p class="section-subtitle">Take this quick Maven quiz to verify what you've learned.</p>
+                </div>
+
+                <div class="quiz-container">
+                    <form id="quizForm">
+                        <!-- Question 1 -->
+                        <div class="quiz-question-box">
+                            <span class="q-number">Question 1 of 5</span>
+                            <h3>What is the file name where Maven dependencies and configurations are declared?</h3>
+                            <div class="quiz-options">
+                                <label class="option-card">
+                                    <input type="radio" name="q1" value="a" required>
+                                    <span class="option-text">build.gradle</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q1" value="b">
+                                    <span class="option-text">package.json</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q1" value="c">
+                                    <span class="option-text">pom.xml</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q1" value="d">
+                                    <span class="option-text">maven.config</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="quiz-question-box">
+                            <span class="q-number">Question 2 of 5</span>
+                            <h3>Which lifecycle phase compiles the source Java files of the project?</h3>
+                            <div class="quiz-options">
+                                <label class="option-card">
+                                    <input type="radio" name="q2" value="a" required>
+                                    <span class="option-text">validate</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q2" value="b">
+                                    <span class="option-text">compile</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q2" value="c">
+                                    <span class="option-text">package</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q2" value="d">
+                                    <span class="option-text">install</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="quiz-question-box">
+                            <span class="q-number">Question 3 of 5</span>
+                            <h3>Where does Maven store downloaded dependencies on your local machine by default?</h3>
+                            <div class="quiz-options">
+                                <label class="option-card">
+                                    <input type="radio" name="q3" value="a" required>
+                                    <span class="option-text">C:\Program Files\Maven</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q3" value="b">
+                                    <span class="option-text">/usr/share/maven</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q3" value="c">
+                                    <span class="option-text">.m2 directory (local repository)</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q3" value="d">
+                                    <span class="option-text">In the target directory of the project</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="quiz-question-box">
+                            <span class="q-number">Question 4 of 5</span>
+                            <h3>What happens when you run 'mvn install'?</h3>
+                            <div class="quiz-options">
+                                <label class="option-card">
+                                    <input type="radio" name="q4" value="a" required>
+                                    <span class="option-text">It downloads and installs the Maven CLI tool on your computer.</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q4" value="b">
+                                    <span class="option-text">It runs all phases up to 'install', copying the JAR package into your local repository.</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q4" value="c">
+                                    <span class="option-text">It deletes the old build and performs clean-up.</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q4" value="d">
+                                    <span class="option-text">It installs the application onto a production server directly.</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="quiz-question-box">
+                            <span class="q-number">Question 5 of 5</span>
+                            <h3>Which file directory is generated by Maven to store all compiled files and final JAR outputs?</h3>
+                            <div class="quiz-options">
+                                <label class="option-card">
+                                    <input type="radio" name="q5" value="a" required>
+                                    <span class="option-text">bin</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q5" value="b">
+                                    <span class="option-text">build</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q5" value="c">
+                                    <span class="option-text">out</span>
+                                </label>
+                                <label class="option-card">
+                                    <input type="radio" name="q5" value="d">
+                                    <span class="option-text">target</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="quiz-submit-panel">
+                            <button type="submit" id="btnSubmitQuiz" class="btn btn-primary btn-lg">Submit Quiz</button>
+                            <button type="button" id="btnResetQuiz" class="btn btn-outline btn-lg" style="display: none;">Retake Quiz</button>
+                        </div>
+                    </form>
+
+                    <div id="quizResult" class="quiz-result-box" style="display: none;">
+                        <div class="score-circle">
+                            <span id="scoreValue">0</span>
+                            <span class="score-total">/ 5</span>
+                        </div>
+                        <h3 id="scoreMessage">Well done!</h3>
+                        <p id="scoreSubMessage">Check which questions you answered correctly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        <div class="container footer-container">
+            <div class="footer-info">
+                <span class="footer-logo">MavenSim</span>
+                <p>Learn build lifecycle automation, dependency structures, and standard directory layouts through visual learning.</p>
+            </div>
+            <div class="footer-meta">
+                <p>Developer: <strong>Antigravity</strong></p>
+                <p>App Version: <strong>1.0.0</strong></p>
+                <p>&copy; 2026 MavenSim. Educational Purpose Only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
